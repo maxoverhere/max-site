@@ -1,25 +1,43 @@
 import { Link } from 'react-router-dom'
 
+const GAMES = [
+  {
+    title: 'Physics Sandbox',
+    blurb:
+      'Slingshot balls into a canvas, grab them mid-flight, switch gravity off and watch them drift, or blow the whole thing apart.',
+    tags: ['Collisions', 'Magnets', 'Touch'],
+    to: '/projects/physics',
+  },
+  {
+    title: 'Maze Runner',
+    blurb:
+      'Race through a freshly generated maze. Three sizes, a torch mode that hides everything but your immediate surroundings, and your best time saved.',
+    tags: ['3 levels', 'Torch mode', 'Best times'],
+    to: '/projects/maze',
+  },
+]
+
 function Games() {
   return (
     <main className="page">
       <h2>Games</h2>
+      <p className="muted">Small things built to be played with, not just looked at.</p>
       <ul className="grid">
-        <li className="card">
-          <h3>Physics Sandbox</h3>
-          <p>Canvas-based physics playground.</p>
-          <Link className="btn" to="/projects/physics">Open</Link>
-        </li>
-        <li className="card">
-          <h3>Maze Game</h3>
-          <p>Find your path through a generated maze.</p>
-          <Link className="btn" to="/projects/maze">Open</Link>
-        </li>
+        {GAMES.map((game) => (
+          <li className="card" key={game.title}>
+            <h3>{game.title}</h3>
+            <p>{game.blurb}</p>
+            <ul className="tags">
+              {game.tags.map((tag) => (
+                <li className="tag" key={tag}>{tag}</li>
+              ))}
+            </ul>
+            <Link className="btn" to={game.to}>Play</Link>
+          </li>
+        ))}
       </ul>
     </main>
   )
 }
 
 export default Games
-
-
