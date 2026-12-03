@@ -207,7 +207,7 @@ function MazeGame() {
     <main className="page maze">
       <header className="maze__head">
         <div>
-          <h2>Maze Runner</h2>
+          <h2>Maze Game</h2>
         </div>
         <dl className="maze__stats">
           <div className="maze__stat">
