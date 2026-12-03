@@ -1,10 +1,71 @@
-.physics-canvas {
-  width: 100%;
-  max-width: 900px;
-  height: auto;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  display: block;
+.physics__stage {
+  display: flex;
+  justify-content: center;
 }
 
+.physics-canvas {
+  display: block;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: #242424;
+  touch-action: none;
+  cursor: crosshair;
+}
 
+.physics__panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px 24px;
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+}
+
+.physics__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.physics__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.physics__chip {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.physics__chip:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.physics__chip.is-active {
+  border-color: #646cff;
+  color: #646cff;
+}
+
+@media (max-width: 700px) {
+  }
+
+@media (prefers-color-scheme: light) {
+    .physics__chip:hover {
+    border-color: rgba(0, 0, 0, 0.35);
+  }
+
+  .physics__chip.is-active {
+    border-color: #646cff;
+  }
+
+  }
